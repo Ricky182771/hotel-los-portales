@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hotel Los Portales</title>
+<meta name="claude:search" content="Sitio web completo de un hotel ficticio en la sierra, hecho como trabajo escolar. Muestra habitaciones y cabañas con precios de ejemplo, servicios, galería de fotos, una tienda de souvenirs con bolsa, un formulario de reserva con cálculo de noches y preguntas frecuentes. Estilo elegante y sobrio con fotos grandes enmarcadas en arcos, verde pino y blanco.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calma de hotel pequeño; pocas palabras, mucho aire, nada que grite.
+   IDEA: el portal. Cada foto se enmarca en un arco de medio punto, como los arcos de cantera del hotel.
+   PICTURE: arriba, una arcada de tres fotos (pasillo, patio, cabaña en la niebla); el arco central manda.
+   COLOUR and TYPE: blanco + verde pino en bandas completas; un solo acento latón para precios. Marcellus (letra romana de inscripción, como la cantera labrada) + Source Sans 3 para leer.
+   LAYOUT: secciones con composición distinta: arcada, texto a dos columnas, filas alternas de cuartos, lista en banda, carrusel, carta de tienda, formulario en banda oscura. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111513);--ink:light-dark(#1b1d1b,#ecefec);--soft:light-dark(#4d554f,#b4bdb6);--mist:light-dark(#eef1ee,#1a201c);--pine:light-dark(#23392f,#1d2f27);--on-pine:#f4f6f3;--brass:light-dark(#82631c,#d8b76c);--line:light-dark(#d5dbd6,#2e3832);--focus:light-dark(#82631c,#d8b76c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Marcellus,Georgia,serif;font-weight:400;line-height:1.08;text-wrap:balance;margin:0}
+h2{font-size:clamp(32px,4.4vw,48px)}h3{font-size:24px}
+[hidden]{display:none!important}
+p{margin:0 0 1em}img{display:block;width:100%;height:auto;object-fit:cover}
+a{color:inherit}a,button,summary,select,label[for],input[type=checkbox]{cursor:pointer}button:disabled{cursor:not-allowed}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1240px;margin:0 auto}.band{padding:clamp(56px,8vw,112px) max(5vw,18px)}
+.arch{border-radius:999px 999px 0 0;overflow:hidden;background:var(--mist)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:6px;border:1px solid var(--pine);background:var(--pine);color:var(--on-pine);font:600 16px/1 "Source Sans 3",sans-serif;text-decoration:none;transition:background .2s,transform .1s}
+.btn:hover{background:light-dark(#2f4b3e,#2a4337)}.btn:active{transform:translateY(1px)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}.btn.ghost:hover{border-color:var(--ink)}
+.price{color:var(--brass);font-weight:600;white-space:nowrap}
+.note{font-size:14px;color:var(--soft)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 94%,transparent);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px max(5vw,18px);max-width:none}
+.brand{font:22px/1 Marcellus,serif;text-decoration:none;display:flex;align-items:center;gap:10px;min-height:44px}
+.brand svg{width:26px;height:30px;flex:none}
+.menu{display:flex;align-items:center;gap:4px;list-style:none;margin:0;padding:0}
+.menu a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;text-decoration:none;border-radius:6px}
+.menu a:hover{background:var(--mist)}.menu .btn{margin-left:8px;color:var(--on-pine)}.menu .btn:hover{background:light-dark(#2f4b3e,#2a4337)}
+.toggle{display:none;min-height:44px;min-width:44px;border:1px solid var(--line);border-radius:6px;background:transparent;color:var(--ink);font:600 15px "Source Sans 3",sans-serif;padding:0 14px}
+@media(max-width:900px){.toggle{display:inline-flex;align-items:center;margin-left:auto}.menu{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;background:var(--bg);border-bottom:1px solid var(--line);padding:8px max(5vw,18px) 18px}.menu.open{display:flex}.menu .btn{margin:8px 0 0}}
+</style>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#inicio" aria-label="Hotel Los Portales, inicio">
+      <svg viewBox="0 0 26 30" aria-hidden="true"><path d="M2 29V13a11 11 0 0 1 22 0v16" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M8 29V15a5 5 0 0 1 10 0v14" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+      Los Portales
+    </a>
+    <button class="toggle" id="menuBtn" aria-expanded="false" aria-controls="menu">Menú</button>
+    <nav aria-label="Principal">
+      <ul class="menu" id="menu">
+        <li><a href="#hotel">El hotel</a></li>
+        <li><a href="#habitaciones">Habitaciones</a></li>
+        <li><a href="#galeria">Galería</a></li>
+        <li><a href="#tienda">Tienda</a></li>
+        <li><a href="#preguntas">Preguntas</a></li>
+        <li><a class="btn" href="#reservar">Reservar</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+<style>
+.hero{padding-top:clamp(40px,6vw,80px);padding-bottom:0}
+.hero h1{font-size:clamp(46px,8.5vw,104px);line-height:1}
+.hero .lead{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px 48px;align-items:end;margin-bottom:clamp(32px,5vw,56px)}
+.hero .lead p{font-size:19px;color:var(--soft);max-width:34ch}
+.hero .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
+.arcade{display:grid;grid-template-columns:1fr 1.35fr 1fr;gap:clamp(10px,2vw,24px);align-items:end}
+.arcade .arch:nth-child(1),.arcade .arch:nth-child(3){aspect-ratio:4/5}.arcade .arch:nth-child(2){aspect-ratio:4/5.2}
+.arcade img{height:100%}
+@media(max-width:700px){.hero .lead{grid-template-columns:1fr}.arcade{grid-template-columns:1fr 1fr}.arcade .arch:nth-child(2){grid-column:1/-1;grid-row:1;aspect-ratio:4/4.4}}
+</style>
+<section class="band hero" id="inicio">
+  <div class="wrap">
+    <div class="lead">
+      <h1>Hotel Los Portales</h1>
+      <div>
+        <p>Una casona de arcos de cantera en el centro del pueblo y cuatro cabañas entre los pinos. Chimenea encendida, café de la sierra y silencio.</p>
+        <div class="acts"><a class="btn" href="#reservar">Apartar fechas</a><a class="btn ghost" href="#habitaciones">Ver habitaciones</a></div>
+      </div>
+    </div>
+    <div class="arcade">
+      <div class="arch"><img src="img/arco.webp" width="800" height="1000" alt="Arco de entrada que da a un patio interior con puertas de madera"></div>
+      <div class="arch"><img src="img/pasillo.webp" width="1000" height="1300" alt="Corredor de arcos de piedra con bóveda, iluminado por el sol" fetchpriority="high"></div>
+      <div class="arch"><img src="img/casa-bosque.webp" width="800" height="1000" alt="Cabaña de troncos entre pinos, con montañas y niebla al fondo"></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.about .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(32px,6vw,96px);align-items:start}
+.about h2{margin-bottom:24px}.about .cols{columns:2 260px;column-gap:40px}
+.about .cols p{break-inside:avoid}
+.about figure{margin:32px 0 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.about figure .arch{aspect-ratio:3/4}.about figure img{height:100%}
+@media(max-width:800px){.about .wrap{grid-template-columns:1fr}}
+</style>
+<section class="band about" id="hotel">
+  <div class="wrap">
+    <div>
+      <h2>Una casa con más de cien años de puertas abiertas</h2>
+      <figure>
+        <div class="arch"><img src="img/desayuno.webp" width="900" height="1200" alt="Comedor antiguo con mesa de madera junto a ventanales" loading="lazy"></div>
+        <div class="arch"><img src="img/chimenea.webp" width="900" height="1200" alt="Estufa de leña encendida junto a un canasto con troncos" loading="lazy"></div>
+      </figure>
+    </div>
+    <div class="cols">
+      <p>Los Portales nació en 1998, cuando la familia Hernández restauró una casona de principios del siglo XX frente a la plaza. Empezamos con cinco cuartos para visitantes de fin de semana; hoy son veinte habitaciones que conservan las vigas de madera, el patio central y los arcos que le dan nombre.</p>
+      <p>Hace unos años sumamos cuatro cabañas en un terreno del bosque, a diez minutos del centro, para quienes buscan dormir entre pinos y despertar con neblina.</p>
+      <p>Compramos el café, el pan y las artesanías a productores de la región. Lo que sirves en tu mesa y lo que te llevas de recuerdo se hace aquí cerca.</p>
+      <p><strong>Lo que cuidamos:</strong> que llegues y te sientas en casa, que el cuarto esté limpio y tibio, y que alguien en recepción conozca el camino a la cascada.</p>
+      <p class="note">Hotel ficticio creado para un trabajo escolar. Historia, precios y datos de contacto son de ejemplo.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.rooms{background:var(--mist)}
+.rooms header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 32px;margin-bottom:clamp(32px,5vw,56px)}
+.rooms header p{max-width:46ch;color:var(--soft);margin:0}
+.room{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,5vw,72px);align-items:center;padding:clamp(28px,4vw,48px) 0;border-top:1px solid var(--line)}
+.room:nth-of-type(even) .arch{order:2}
+.room .arch{aspect-ratio:4/5;max-height:560px;width:min(100%,440px);justify-self:center}.room img{height:100%}
+.room h3{font-size:clamp(28px,3vw,36px);margin-bottom:6px}
+.room .meta{color:var(--soft);margin-bottom:16px}
+.room ul{margin:0 0 20px;padding-left:20px}
+.room .row{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px}
+.room .price{font-size:22px}
+.room.wide{background:var(--bg);padding-inline:clamp(20px,4vw,48px);border:0;border-radius:10px;margin-top:24px}
+@media(max-width:760px){.room{grid-template-columns:1fr}.room:nth-of-type(even) .arch{order:0}.room .arch{max-height:420px}}
+</style>
+<section class="band rooms" id="habitaciones">
+  <div class="wrap">
+    <header>
+      <h2>Habitaciones y cabañas</h2>
+      <p>Todas incluyen desayuno regional, Wi-Fi, agua caliente y cobijas de lana. Precios por noche, de ejemplo.</p>
+    </header>
+
+    <article class="room" data-room="portal">
+      <div class="arch"><img src="img/hab-portal.webp" width="1000" height="1250" alt="Habitación con cama, silla y ventana" loading="lazy"></div>
+      <div>
+        <h3>Habitación Portal</h3>
+        <p class="meta">Hasta 2 personas · cama queen</p>
+        <ul><li>Ventana hacia los arcos del corredor</li><li>Escritorio y baño privado con regadera</li></ul>
+        <div class="row"><span class="price">$950 MXN</span><a class="btn ghost" href="#reservar" data-pick="portal">Reservar esta</a></div>
+      </div>
+    </article>
+
+    <article class="room" data-room="doble">
+      <div class="arch"><img src="img/hab-doble.webp" width="1000" height="1250" alt="Habitación con dos camas y un sillón" loading="lazy"></div>
+      <div>
+        <h3>Habitación Doble</h3>
+        <p class="meta">Hasta 4 personas · dos camas matrimoniales</p>
+        <ul><li>Pensada para familias o amigos</li><li>Sillón, televisión y baño privado</li></ul>
+        <div class="row"><span class="price">$1,300 MXN</span><a class="btn ghost" href="#reservar" data-pick="doble">Reservar esta</a></div>
+      </div>
+    </article>
+
+    <article class="room" data-room="suite">
+      <div class="arch"><img src="img/suite.webp" width="1000" height="1250" alt="Recámara sencilla con cama de madera" loading="lazy"></div>
+      <div>
+        <h3>Suite del Patio</h3>
+        <p class="meta">Hasta 2 personas · cama king</p>
+        <ul><li>Chimenea propia, leña incluida</li><li>Tina y vista al patio central</li></ul>
+        <div class="row"><span class="price">$1,850 MXN</span><a class="btn ghost" href="#reservar" data-pick="suite">Reservar esta</a></div>
+      </div>
+    </article>
+
+    <article class="room wide" data-room="cabana">
+      <div class="arch"><img src="img/cabana.webp" width="1000" height="1250" alt="Cabaña de madera con terraza entre árboles" loading="lazy"></div>
+      <div>
+        <h3>Cabaña del Bosque</h3>
+        <p class="meta">Hasta 5 personas · en el terreno del bosque, a 10 minutos del centro</p>
+        <ul><li>Dos recámaras, chimenea y cocineta equipada</li><li>Terraza con asador; se aceptan mascotas</li><li>Traslado gratis desde la casona al llegar</li></ul>
+        <div class="row"><span class="price">$2,400 MXN</span><a class="btn" href="#reservar" data-pick="cabana">Reservar la cabaña</a></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<style>
+.svc{background:var(--pine);color:var(--on-pine)}
+.svc .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,80px)}
+.svc dl{margin:0;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:24px}
+.svc dt,.svc dd{padding:14px 0;border-top:1px solid rgba(244,246,243,.22);margin:0}
+.svc dd{text-align:right;white-space:nowrap;color:#d9e2dc}
+.svc p{color:#d9e2dc}
+@media(max-width:760px){.svc .wrap{grid-template-columns:1fr}}
+</style>
+<section class="band svc" id="servicios">
+  <div class="wrap">
+    <div>
+      <h2>Servicios</h2>
+      <p style="margin-top:20px">Lo de todos los días, a la hora que lo necesitas.</p>
+    </div>
+    <dl>
+      <dt>Desayuno regional incluido</dt><dd>8:00 a 11:00</dd>
+      <dt>Recepción</dt><dd>24 horas</dd>
+      <dt>Restaurante con cocina de la sierra</dt><dd>13:00 a 21:00</dd>
+      <dt>Fogata en el patio</dt><dd>vie y sáb, 19:00</dd>
+      <dt>Estacionamiento techado</dt><dd>sin costo</dd>
+      <dt>Traslado a las cabañas</dt><dd>sin costo</dd>
+      <dt>Tours a cascadas y miradores</dt><dd>se apartan en recepción</dd>
+    </dl>
+  </div>
+</section>
+
+<style>
+.gal header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px;margin-bottom:28px}
+.gal .ctrl{display:flex;gap:8px}
+.gal .ctrl button{min-width:48px;min-height:48px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font:600 15px "Source Sans 3",sans-serif;padding:0 14px}
+.gal .ctrl button:hover{border-color:var(--ink)}
+.strip{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;scrollbar-width:thin}
+.strip figure{flex:0 0 min(78vw,380px);margin:0;scroll-snap-align:start}
+.strip .arch{aspect-ratio:4/5}.strip img{height:100%}
+.strip figcaption{font-size:15px;color:var(--soft);padding-top:10px}
+</style>
+<section class="band gal" id="galeria">
+  <div class="wrap">
+    <header>
+      <h2>Galería</h2>
+      <div class="ctrl"><button id="prev" aria-label="Foto anterior">Anterior</button><button id="next" aria-label="Foto siguiente">Siguiente</button></div>
+    </header>
+    <div class="strip" id="strip" tabindex="0" aria-label="Fotos del hotel; usa las flechas para moverte">
+      <figure><div class="arch"><img src="img/bosque.webp" width="800" height="1000" alt="Muelle de madera en un lago rodeado de bosque con niebla" loading="lazy"></div><figcaption>Mañana de niebla cerca de las cabañas</figcaption></figure>
+      <figure><div class="arch"><img src="img/fuego.webp" width="800" height="1000" alt="Sala con dos sillones frente a una chimenea encendida" loading="lazy"></div><figcaption>La sala de la chimenea</figcaption></figure>
+      <figure><div class="arch"><img src="img/cabana-niebla.webp" width="800" height="1000" alt="Camino entre cabañas de madera en un día nublado" loading="lazy"></div><figcaption>El camino entre las cabañas</figcaption></figure>
+      <figure><div class="arch"><img src="img/cama.webp" width="800" height="1000" alt="Cama con sábanas blancas y lámpara de buró" loading="lazy"></div><figcaption>Ropa de cama de algodón y lana</figcaption></figure>
+      <figure><div class="arch"><img src="img/cafe.webp" width="800" height="1000" alt="Cafetera sobre una estufa de campamento al amanecer, con campo al fondo" loading="lazy"></div><figcaption>Café al amanecer, desde la terraza</figcaption></figure>
+      <figure><div class="arch"><img src="img/fachada.webp" width="800" height="1000" alt="Edificio con fachada de madera y árboles detrás" loading="lazy"></div><figcaption>Las cabañas, en madera de la región</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<style>
+.shop{background:var(--mist)}
+.shop .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.9fr);gap:clamp(28px,5vw,72px);align-items:start}
+.shop h2{margin-bottom:12px}.shop .intro{color:var(--soft);max-width:50ch}
+.items{list-style:none;margin:24px 0 0;padding:0}
+.items li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px 20px;align-items:center;padding:16px 0;border-top:1px solid var(--line)}
+.items b{font-weight:600;display:block}.items small{color:var(--soft);font-size:15px}
+.add{min-height:44px;padding:0 16px;border:1px solid light-dark(var(--pine),#7d978a);border-radius:6px;background:transparent;color:var(--ink);font:600 15px "Source Sans 3",sans-serif}
+.add:hover{background:var(--pine);color:var(--on-pine)}
+.bag{position:sticky;top:90px;background:var(--bg);border-radius:10px;padding:24px;border:1px solid var(--line)}
+.bag .arch{aspect-ratio:16/10;border-radius:999px 999px 0 0;margin:-8px 0 18px}.bag img{height:100%}
+.bag h3{margin-bottom:12px}
+.bag ul{list-style:none;margin:0;padding:0}
+.bag li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.qty{display:flex;align-items:center;gap:6px}
+.qty button{min-width:44px;min-height:44px;border:1px solid var(--line);border-radius:6px;background:transparent;color:var(--ink);font-size:18px}
+.qty button:hover{border-color:var(--ink)}
+.total{display:flex;justify-content:space-between;font-weight:600;padding:14px 0;border-top:1px solid var(--line)}
+.bag .acts{display:flex;flex-wrap:wrap;gap:10px}
+.msg{padding:12px 14px;border-radius:6px;background:var(--mist);margin-top:14px}
+@media(max-width:860px){.shop .wrap{grid-template-columns:1fr}.bag{position:static}}
+@media(max-width:480px){.items li{grid-template-columns:minmax(0,1fr) auto}.items .add{grid-column:1/-1;justify-self:start}}
+</style>
+<section class="band shop" id="tienda">
+  <div class="wrap">
+    <div>
+      <h2>Tienda de souvenirs</h2>
+      <p class="intro">Artesanía de la sierra y productos que solo encuentras en el hotel. Aparta aquí y recoge en recepción.</p>
+      <ul class="items" id="items">
+        <li data-id="esferas" data-name="Esferas de vidrio soplado, caja de 6" data-price="280"><div><b>Esferas de vidrio soplado</b><small>Caja de 6, pintadas a mano por talleres de la región</small></div><span class="price">$280</span><button class="add">Agregar</button></li>
+        <li data-id="esfera-arco" data-name="Esfera Los Portales" data-price="150"><div><b>Esfera Los Portales</b><small>Esfera grande con el arco del hotel pintado en dorado</small></div><span class="price">$150</span><button class="add">Agregar</button></li>
+        <li data-id="cafe" data-name="Café de altura, 500 g" data-price="190"><div><b>Café de altura</b><small>500 g, tostado medio, grano o molido</small></div><span class="price">$190</span><button class="add">Agregar</button></li>
+        <li data-id="sidra" data-name="Sidra de manzana, 750 ml" data-price="160"><div><b>Sidra de manzana</b><small>750 ml, de productores de la sierra</small></div><span class="price">$160</span><button class="add">Agregar</button></li>
+        <li data-id="taza" data-name="Taza de barro" data-price="140"><div><b>Taza de barro</b><small>Con el arco de Los Portales grabado</small></div><span class="price">$140</span><button class="add">Agregar</button></li>
+        <li data-id="vela" data-name="Vela de cera de abeja" data-price="110"><div><b>Vela de cera de abeja</b><small>Aroma a pino, dura unas 30 horas</small></div><span class="price">$110</span><button class="add">Agregar</button></li>
+      </ul>
+    </div>
+    <aside class="bag" aria-labelledby="bagT">
+      <div class="arch"><img src="img/esferas.webp" width="1000" height="625" alt="Esferas navideñas plateadas y blancas" loading="lazy"></div>
+      <h3 id="bagT">Tu bolsa</h3>
+      <div id="bagBody" aria-live="polite"></div>
+    </aside>
+  </div>
+</section>
+
+<style>
+.book{background:var(--pine);color:var(--on-pine)}
+.book .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,80px);align-items:start}
+.book .side p{color:#d9e2dc}
+.est{margin-top:28px;padding:20px 0;border-top:1px solid rgba(244,246,243,.25);border-bottom:1px solid rgba(244,246,243,.25)}
+.est .big{font:clamp(32px,4vw,44px)/1.1 Marcellus,serif;display:block;margin-top:4px}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 20px}
+.f{display:flex;flex-direction:column;gap:6px}.f.full{grid-column:1/-1}
+.f label{font-weight:600;font-size:15px}
+.f input,.f select,.f textarea{font:16px "Source Sans 3",sans-serif;min-height:48px;padding:10px 12px;border-radius:6px;border:1px solid rgba(244,246,243,.4);background:#fbfcfb;color:#1b1d1b;width:100%}
+.f textarea{min-height:96px;resize:vertical}
+.f input:hover,.f select:hover,.f textarea:hover{border-color:#fff}
+.f [aria-invalid=true]{border:2px solid #ffb4a8}
+.err{color:#ffd2ca;font-size:15px;min-height:0}
+.err:empty{display:none}
+.book .btn{background:var(--on-pine);color:#1b1d1b;border-color:var(--on-pine)}.book .btn:hover{background:#dfe7e1}
+.book .btn.ghost{background:transparent;color:var(--on-pine);border-color:rgba(244,246,243,.5)}.book .btn.ghost:hover{border-color:#fff;background:transparent}
+.done{background:rgba(244,246,243,.08);border:1px solid rgba(244,246,243,.3);border-radius:10px;padding:28px}
+.done h3{margin-bottom:12px}.done dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 20px;margin:16px 0 22px}.done dt{color:#d9e2dc}.done dd{margin:0}
+@media(max-width:820px){.book .wrap{grid-template-columns:1fr}}
+@media(max-width:520px){form{grid-template-columns:1fr}}
+</style>
+<section class="band book" id="reservar">
+  <div class="wrap">
+    <div class="side">
+      <h2>Aparta tus fechas</h2>
+      <p style="margin-top:20px">Llena la solicitud y te confirmamos por correo. No se cobra nada hasta tu llegada.</p>
+      <div class="est" aria-live="polite">
+        <span>Estimado de tu estancia</span>
+        <span class="big" id="estTotal">Elige fechas</span>
+        <span id="estDetail" class="note" style="color:#d9e2dc"></span>
+      </div>
+      <p class="note" style="color:#d9e2dc;margin-top:16px">Demostración escolar: la solicitud no se envía a ningún lado.</p>
+    </div>
+    <div id="bookBox">
+      <form id="form" novalidate>
+        <div class="f"><label for="inD">Llegada</label><input type="date" id="inD" name="inD" required aria-describedby="e-inD"><span class="err" id="e-inD"></span></div>
+        <div class="f"><label for="outD">Salida</label><input type="date" id="outD" name="outD" required aria-describedby="e-outD"><span class="err" id="e-outD"></span></div>
+        <div class="f"><label for="room">Habitación</label>
+          <select id="room" name="room" aria-describedby="e-room">
+            <option value="portal">Habitación Portal · $950</option>
+            <option value="doble">Habitación Doble · $1,300</option>
+            <option value="suite">Suite del Patio · $1,850</option>
+            <option value="cabana">Cabaña del Bosque · $2,400</option>
+          </select><span class="err" id="e-room"></span></div>
+        <div class="f"><label for="guests">Huéspedes</label>
+          <select id="guests" name="guests"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option></select></div>
+        <div class="f full"><label for="name">Nombre completo</label><input id="name" name="name" autocomplete="name" required aria-describedby="e-name"><span class="err" id="e-name"></span></div>
+        <div class="f"><label for="mail">Correo</label><input type="email" id="mail" name="mail" autocomplete="email" required aria-describedby="e-mail"><span class="err" id="e-mail"></span></div>
+        <div class="f"><label for="tel">Teléfono (opcional)</label><input type="tel" id="tel" name="tel" autocomplete="tel" inputmode="tel"></div>
+        <div class="f full"><label for="notes">Comentarios (opcional)</label><textarea id="notes" name="notes" placeholder="Hora aproximada de llegada, mascotas, cuna para bebé..."></textarea></div>
+        <div class="f full"><button class="btn" type="submit">Enviar solicitud</button></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<style>
+.faq .wrap{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:clamp(28px,5vw,80px)}
+.faq details{border-top:1px solid var(--line)}.faq details:last-child{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center;min-height:56px;padding:12px 0;font-weight:600;font-size:18px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font:28px/1 Marcellus,serif;color:var(--brass);flex:none}
+.faq details[open] summary::after{content:"−"}
+.faq summary:hover{color:var(--brass)}
+.faq details p{color:var(--soft);max-width:62ch;padding-bottom:12px}
+@media(max-width:760px){.faq .wrap{grid-template-columns:1fr}}
+</style>
+<section class="band faq" id="preguntas">
+  <div class="wrap">
+    <h2>Preguntas frecuentes</h2>
+    <div>
+      <details><summary>¿A qué hora es la entrada y la salida?</summary><p>Entrada a partir de las 15:00 y salida a las 12:00. Si llegas antes, guardamos tus maletas en recepción y puedes desayunar con nosotros.</p></details>
+      <details><summary>¿Puedo llevar a mi mascota?</summary><p>Sí, en las Cabañas del Bosque, que tienen terraza y espacio afuera. En la casona no se admiten mascotas para cuidar los pisos de madera originales.</p></details>
+      <details><summary>¿Cómo llego a las cabañas?</summary><p>Haz el registro en la casona y te llevamos en camioneta sin costo. Si vas en tu auto, te damos la ubicación; los últimos 2 km son de terracería.</p></details>
+      <details><summary>¿Hace mucho frío?</summary><p>Las noches de diciembre a febrero son frías. Todas las habitaciones tienen cobijas de lana extra, y la Suite del Patio y las cabañas tienen chimenea con leña incluida.</p></details>
+      <details><summary>¿Los niños pagan?</summary><p>Menores de 5 años se hospedan gratis compartiendo cama. Contamos con cuna sin costo; pídela en los comentarios de tu solicitud.</p></details>
+      <details><summary>¿Puedo cancelar?</summary><p>Sin costo hasta 72 horas antes de tu llegada. Después se cobra la primera noche.</p></details>
+      <details><summary>¿Cómo se paga?</summary><p>Al llegar, en efectivo, tarjeta o transferencia. La tienda de souvenirs acepta las mismas formas de pago.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+
+<style>
+.foot{background:var(--pine);color:var(--on-pine);padding:clamp(48px,6vw,80px) max(5vw,18px) 32px}
+.foot .grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);gap:32px}
+.foot .brand{font-size:30px;margin-bottom:12px}
+.foot p,.foot li{color:#d9e2dc}.foot ul{list-style:none;margin:0;padding:0}
+.foot ul a{display:inline-flex;min-height:44px;align-items:center;text-decoration:none}.foot ul a:hover{text-decoration:underline}
+.foot .small{margin-top:40px;padding-top:20px;border-top:1px solid rgba(244,246,243,.22);font-size:14px;color:#c9d4cc}
+.foot h3{font-size:20px;margin-bottom:10px}
+@media(max-width:760px){.foot .grid{grid-template-columns:1fr}}
+</style>
+<footer class="foot">
+  <div class="wrap">
+    <div class="grid">
+      <div>
+        <a class="brand" href="#inicio"><svg viewBox="0 0 26 30" aria-hidden="true"><path d="M2 29V13a11 11 0 0 1 22 0v16" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M8 29V15a5 5 0 0 1 10 0v14" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>Los Portales</a>
+        <p>Portal Hidalgo 12, Centro<br>Sierra Norte de Puebla</p>
+        <p>Recepción 24 horas<br>Tel. 797 000 0000</p>
+      </div>
+      <div>
+        <h3>Recorre</h3>
+        <ul><li><a href="#hotel">El hotel</a></li><li><a href="#habitaciones">Habitaciones</a></li><li><a href="#servicios">Servicios</a></li><li><a href="#galeria">Galería</a></li></ul>
+      </div>
+      <div>
+        <h3>Planea</h3>
+        <ul><li><a href="#tienda">Tienda de souvenirs</a></li><li><a href="#reservar">Reservar</a></li><li><a href="#preguntas">Preguntas frecuentes</a></li></ul>
+      </div>
+    </div>
+    <p class="small">Hotel ficticio para un trabajo escolar: historia, dirección, teléfono y precios son de ejemplo. Fotografías de <a href="https://unsplash.com">Unsplash</a>, usadas con su licencia libre, de Regina_regit_colorem, Gunnar Ridderström, Zachary Kyra-Derksen, Sofie D., Sven Brandsma, Wes Hicks, Juliana Morales Ramírez, Deconovo, Frederick Shaw, Lili Kovac, Nikolay Smeh, Cory Mogk, Point3D Commercial Imaging, Patrik László, Nahima Aparicio y Serafima Lazarenko.</p>
+  </div>
+</footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const money=n=>'$'+n.toLocaleString('es-MX')+' MXN';
+const ROOMS={portal:{name:'Habitación Portal',price:950,cap:2},doble:{name:'Habitación Doble',price:1300,cap:4},suite:{name:'Suite del Patio',price:1850,cap:2},cabana:{name:'Cabaña del Bosque',price:2400,cap:5}};
+
+/* menú móvil */
+const mb=$('#menuBtn'),menu=$('#menu');
+const setMenu=o=>{menu.classList.toggle('open',o);mb.setAttribute('aria-expanded',String(o));mb.textContent=o?'Cerrar':'Menú'};
+mb.addEventListener('click',()=>setMenu(!menu.classList.contains('open')));
+menu.addEventListener('click',e=>{if(e.target.closest('a'))setMenu(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.classList.contains('open')){setMenu(false);mb.focus()}});
+
+/* galería */
+const strip=$('#strip');
+const step=d=>{const f=strip.querySelector('figure');const w=f?f.getBoundingClientRect().width+16:300;strip.scrollBy({left:d*w,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})};
+$('#prev').addEventListener('click',()=>step(-1));$('#next').addEventListener('click',()=>step(1));
+strip.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();step(1)}if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}});
+
+/* tienda */
+const items=[...document.querySelectorAll('#items li')].map(li=>({id:li.dataset.id,name:li.dataset.name,price:+li.dataset.price}));
+const byId=Object.fromEntries(items.map(i=>[i.id,i]));
+let bag={},held=null;
+try{bag=JSON.parse(localStorage.getItem('lp-bag')||'{}')||{}}catch(e){bag={}}
+for(const k of Object.keys(bag))if(!byId[k]||!(bag[k]>0))delete bag[k];
+const save=()=>{try{localStorage.setItem('lp-bag',JSON.stringify(bag))}catch(e){}};
+const bagBody=$('#bagBody');
+function drawBag(){
+  const ids=Object.keys(bag);
+  if(held){bagBody.innerHTML='<div class="msg"><b>Apartado con folio '+held+'.</b><br>Recógelo en recepción y paga al llevártelo.</div><div class="acts" style="margin-top:14px"><button class="btn ghost" data-act="new">Apartar otra cosa</button></div>';return}
+  if(!ids.length){bagBody.innerHTML='<p class="note">Tu bolsa está vacía. Agrega algo de la lista para apartarlo.</p>';return}
+  let total=0;
+  const rows=ids.map(id=>{const it=byId[id],q=bag[id];total+=it.price*q;return '<li><span>'+it.name+'<br><span class="price">'+money(it.price*q)+'</span></span><span class="qty"><button data-act="minus" data-id="'+id+'" aria-label="Quitar uno de '+it.name+'">−</button><span aria-label="Cantidad">'+q+'</span><button data-act="plus" data-id="'+id+'" aria-label="Agregar uno de '+it.name+'">+</button></span></li>'}).join('');
+  bagBody.innerHTML='<ul>'+rows+'</ul><div class="total"><span>Total</span><span>'+money(total)+'</span></div><div class="acts"><button class="btn" data-act="hold">Apartar para recoger</button><button class="btn ghost" data-act="clear">Vaciar</button></div>';
+}
+document.getElementById('items').addEventListener('click',e=>{const b=e.target.closest('.add');if(!b)return;const id=b.closest('li').dataset.id;held=null;bag[id]=(bag[id]||0)+1;save();drawBag();b.textContent='Agregado';setTimeout(()=>{b.textContent='Agregar'},1200)});
+bagBody.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.act,id=b.dataset.id;
+  if(a==='plus')bag[id]++;
+  if(a==='minus'){bag[id]--;if(bag[id]<=0)delete bag[id]}
+  if(a==='clear')bag={};
+  if(a==='hold'){held='LP-'+String(Math.floor(1000+Math.random()*9000));bag={}}
+  if(a==='new')held=null;
+  save();drawBag();if(a==='hold'||a==='new'||a==='clear')bagBody.querySelector('button,p')?.focus?.()});
+drawBag();
+
+/* reservas */
+const pad=n=>String(n).padStart(2,'0');
+const iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const parse=s=>{if(!s)return null;const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const today=new Date();today.setHours(0,0,0,0);
+const inD=$('#inD'),outD=$('#outD'),room=$('#room'),guests=$('#guests'),form=$('#form');
+inD.min=iso(today);outD.min=iso(new Date(today.getTime()+864e5));
+const nights=()=>{const a=parse(inD.value),b=parse(outD.value);return a&&b?Math.round((b-a)/864e5):0};
+function estimate(){
+  const n=nights(),r=ROOMS[room.value];
+  if(n>0){$('#estTotal').textContent=money(n*r.price);$('#estDetail').textContent=n+(n===1?' noche':' noches')+' en '+r.name+' · desayuno incluido'}
+  else{$('#estTotal').textContent='Elige fechas';$('#estDetail').textContent=''}
+}
+inD.addEventListener('change',()=>{const a=parse(inD.value);if(a){const m=new Date(a.getTime()+864e5);outD.min=iso(m);if(!outD.value||parse(outD.value)<=a)outD.value=iso(m)}estimate()});
+[outD,room,guests].forEach(el=>el.addEventListener('change',estimate));
+document.querySelectorAll('[data-pick]').forEach(a=>a.addEventListener('click',()=>{room.value=a.dataset.pick;estimate();setTimeout(()=>inD.focus({preventScroll:true}),400)}));
+const setErr=(el,msg)=>{const e=document.getElementById('e-'+el.id);if(e)e.textContent=msg||'';el.setAttribute('aria-invalid',msg?'true':'false');return !msg};
+form.addEventListener('submit',e=>{
+  e.preventDefault();
+  const a=parse(inD.value),b=parse(outD.value),r=ROOMS[room.value],g=+guests.value;
+  const ok=[
+    setErr(inD,!a?'Elige tu fecha de llegada.':a<today?'La llegada no puede ser en el pasado.':''),
+    setErr(outD,!b?'Elige tu fecha de salida.':a&&b<=a?'La salida debe ser después de la llegada.':''),
+    setErr(room,g>r.cap?r.name+' es para máximo '+r.cap+' personas.':''),
+    setErr($('#name'),$('#name').value.trim().length<3?'Escribe tu nombre completo.':''),
+    setErr($('#mail'),/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test($('#mail').value.trim())?'':'Escribe un correo válido, por ejemplo nombre@correo.com.')
+  ];
+  if(ok.includes(false)){form.querySelector('[aria-invalid=true]').focus();return}
+  const n=nights(),fol='LP-R'+String(Math.floor(10000+Math.random()*90000));
+  const fmt=d=>d.toLocaleDateString('es-MX',{day:'numeric',month:'long',year:'numeric'});
+  const box=$('#bookBox');
+  const div=document.createElement('div');div.className='done';div.tabIndex=-1;
+  div.innerHTML='<h3>Solicitud recibida</h3><p>Gracias, <span data-v="name"></span>. Te escribiríamos a <span data-v="mail"></span> para confirmar.</p><dl><dt>Folio</dt><dd>'+fol+'</dd><dt>Habitación</dt><dd>'+r.name+'</dd><dt>Fechas</dt><dd>'+fmt(a)+' a '+fmt(b)+'</dd><dt>Noches</dt><dd>'+n+'</dd><dt>Huéspedes</dt><dd>'+g+'</dd><dt>Estimado</dt><dd>'+money(n*r.price)+'</dd></dl><button class="btn ghost" id="again">Hacer otra solicitud</button>';
+  div.querySelector('[data-v=name]').textContent=$('#name').value.trim();
+  div.querySelector('[data-v=mail]').textContent=$('#mail').value.trim();
+  form.hidden=true;box.appendChild(div);div.focus();
+  div.querySelector('#again').addEventListener('click',()=>{div.remove();form.reset();form.hidden=false;estimate();inD.focus()});
+});
+estimate();
+}
+</script>
+</body>
+</html>
