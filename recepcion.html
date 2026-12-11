@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recepción · Hotel Los Portales</title>
+<meta name="description" content="Herramienta de recepción del Hotel Los Portales para registrar huéspedes a su llegada: con reservación, registro digital o ficha en papel.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%2323392f%27/%3E%3Cpath d=%27M8 27V15a8 8 0 0 1 16 0v12%27 fill=%27none%27 stroke=%27%23f4f6f3%27 stroke-width=%272.4%27/%3E%3Cpath d=%27M12.5 27V16a3.5 3.5 0 0 1 7 0v11%27 fill=%27none%27 stroke=%27%23f4f6f3%27 stroke-width=%271.6%27/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: herramienta de trabajo del recepcionista; clara, rápida, sin adornos.
+   IDEA: la ficha de registro del mostrador. La pantalla es la ficha; la versión impresa es la misma ficha en papel.
+   PICTURE: el formulario mismo, arriba, con el método elegido; a la derecha, los huéspedes registrados.
+   COLOUR and TYPE: los del sitio (blanco, verde pino, latón solo en estados); Marcellus en títulos, Source Sans 3 para capturar.
+   LAYOUT: barra superior; selector de 3 métodos; ficha en una columna tranquila; lista de registros al lado (abajo en móvil). */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111513);--ink:light-dark(#1b1d1b,#ecefec);--soft:light-dark(#4d554f,#b4bdb6);--mist:light-dark(#eef1ee,#1a201c);--pine:light-dark(#23392f,#1d2f27);--on-pine:#f4f6f3;--brass:light-dark(#82631c,#d8b76c);--line:light-dark(#d5dbd6,#2e3832);--field:light-dark(#8e978f,#5d6a62);--bad:light-dark(#b3261e,#ffb4a8)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Marcellus,Georgia,serif;font-weight:400;line-height:1.1;text-wrap:balance;margin:0}
+p{margin:0 0 1em}a{color:inherit}
+a,button,summary,select,label[for],input[type=checkbox]{cursor:pointer}button:disabled{cursor:not-allowed}
+:focus-visible{outline:3px solid var(--brass);outline-offset:3px;border-radius:4px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:6px;border:1px solid var(--pine);background:var(--pine);color:var(--on-pine);font:600 16px/1 "Source Sans 3",sans-serif;text-decoration:none;transition:background .2s}
+.btn:hover{background:light-dark(#2f4b3e,#2a4337)}.btn:active{transform:translateY(1px)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}.btn.ghost:hover{border-color:var(--ink)}
+.note{font-size:15px;color:var(--soft)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--pine);color:var(--on-pine)}
+.top .in{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 20px;padding:10px max(5vw,18px)}
+.brand{display:flex;align-items:center;gap:10px;min-height:44px;font:21px/1 Marcellus,serif;text-decoration:none}
+.brand small{font:600 15px "Source Sans 3",sans-serif;color:#d9e2dc;padding-left:12px;border-left:1px solid rgba(244,246,243,.35)}
+.top nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 6px;color:var(--on-pine)}
+</style>
+<header class="top">
+  <div class="in">
+    <a class="brand" href="index.html"><svg width="24" height="28" viewBox="0 0 26 30" aria-hidden="true"><path d="M2 29V13a11 11 0 0 1 22 0v16" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M8 29V15a5 5 0 0 1 10 0v14" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>Los Portales <small>Recepción</small></a>
+    <nav aria-label="Sitio"><a href="index.html">Volver al sitio del hotel</a></nav>
+  </div>
+</header>
+
+<main>
+<style>
+.page{max-width:1240px;margin:0 auto;padding:clamp(28px,4vw,48px) max(5vw,18px) 64px;display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:clamp(28px,4vw,56px);align-items:start}
+.page h1{font-size:clamp(32px,4vw,44px);margin-bottom:8px}
+.intro{color:var(--soft);max-width:58ch}
+.methods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:24px 0 28px}
+.methods button{text-align:left;min-height:84px;padding:14px 16px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit}
+.methods button b{display:block;font-weight:600}.methods button span{font-size:15px;color:var(--soft)}
+.methods button:hover{border-color:var(--ink)}
+.methods button[aria-pressed=true]{border:2px solid var(--pine);background:var(--mist);padding:13px 15px}
+@media(max-width:980px){.page{grid-template-columns:1fr}}
+@media(max-width:560px){.methods{grid-template-columns:1fr}.methods button{min-height:64px}}
+</style>
+<div class="page">
+<section aria-labelledby="t1">
+  <h1 id="t1">Registro de huéspedes</h1>
+  <p class="intro">Se hace cuando el huésped llega al hotel: se piden sus datos, su identificación oficial y su firma para confirmar el hospedaje.</p>
+  <p class="note">Demostración escolar: los registros se guardan solo en este navegador. No captures datos ni identificaciones reales.</p>
+
+  <div class="methods" role="group" aria-label="Forma de registro">
+    <button type="button" data-m="res" aria-pressed="true"><b>Con reservación</b><span>Buscar la reservación y confirmar los datos</span></button>
+    <button type="button" data-m="dig" aria-pressed="false"><b>Registro digital</b><span>Capturar los datos en el sistema</span></button>
+    <button type="button" data-m="pap" aria-pressed="false"><b>Ficha en papel</b><span>Imprimir la ficha para llenarla a mano</span></button>
+  </div>
+
+<style>
+.search{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-bottom:8px}
+.search .f{flex:1 1 260px}
+.f{display:flex;flex-direction:column;gap:6px}
+.f label,.f legend{font-weight:600;font-size:15px}
+.f input,.f select{font:16px "Source Sans 3",sans-serif;min-height:48px;padding:10px 12px;border-radius:6px;border:1px solid var(--field);background:var(--bg);color:var(--ink);width:100%}
+.f input:hover,.f select:hover{border-color:var(--ink)}
+.f [aria-invalid=true]{border:2px solid var(--bad)}
+.err{color:var(--bad);font-size:15px}.err:empty{display:none}
+.hits{list-style:none;margin:16px 0 0;padding:0}
+.hits li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
+.hits li:last-child{border-bottom:1px solid var(--line)}
+.hits b{font-weight:600}.hits p{margin:0;color:var(--soft);font-size:15px}
+.state{font-size:14px;font-weight:600;color:var(--brass)}
+.empty{padding:18px;border:1px dashed var(--line);border-radius:10px;color:var(--soft);margin-top:16px}
+.empty .btn{margin-top:12px}
+</style>
+  <div id="pRes">
+    <form class="search" id="searchForm" role="search">
+      <div class="f"><label for="q">Folio, nombre o correo</label><input id="q" placeholder="Ej. LP-R12345 o Ana López" autocomplete="off"></div>
+      <button class="btn" type="submit">Buscar reservación</button>
+    </form>
+    <div id="hits" aria-live="polite"></div>
+  </div>
+
+<style>
+.ficha{border:1px solid var(--line);border-radius:12px;padding:clamp(18px,3vw,28px);margin-top:8px}
+.ficha h2{font-size:28px;margin-bottom:4px}
+.ficha .src{margin-bottom:18px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 18px}
+.full{grid-column:1/-1}
+.sigwrap{border:1px solid var(--field);border-radius:8px;background:light-dark(#fff,#0c0f0d);position:relative}
+.sigwrap[aria-invalid=true]{border:2px solid var(--bad)}
+#sig{display:block;width:100%;height:170px;touch-action:none;cursor:crosshair}
+.sigline{position:absolute;left:16px;right:16px;bottom:38px;border-bottom:1px solid var(--line);pointer-events:none}
+.sigtools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:8px}
+.sigtools .btn{min-height:44px;font-size:15px;padding:0 14px}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.done{border:2px solid var(--pine);border-radius:12px;padding:clamp(18px,3vw,28px);margin-top:8px}
+.done dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 18px;margin:16px 0}.done dt{color:var(--soft)}.done dd{margin:0}
+.done img{max-width:260px;width:100%;height:auto;border-bottom:1px solid var(--line)}
+@media(max-width:560px){.grid{grid-template-columns:1fr}}
+</style>
+  <div id="pForm" hidden>
+    <form class="ficha" id="ci" novalidate>
+      <h2 id="ciT" tabindex="-1">Ficha de registro</h2>
+      <p class="note src" id="ciSrc"></p>
+      <div class="grid">
+        <div class="f full"><label for="cName">Nombre completo</label><input id="cName" autocomplete="off" aria-describedby="e-cName"><span class="err" id="e-cName"></span></div>
+        <div class="f"><label for="cIdType">Identificación oficial</label>
+          <select id="cIdType" aria-describedby="e-cIdType"><option value="">Elige el tipo</option><option>INE</option><option>Pasaporte</option><option>Licencia de conducir</option><option>Cédula profesional</option><option>Otra</option></select><span class="err" id="e-cIdType"></span></div>
+        <div class="f"><label for="cIdNum">Número o clave de la identificación</label><input id="cIdNum" autocomplete="off" spellcheck="false" aria-describedby="e-cIdNum"><span class="err" id="e-cIdNum"></span></div>
+        <div class="f"><label for="cTel">Número de teléfono</label><input id="cTel" type="tel" inputmode="tel" autocomplete="off" aria-describedby="e-cTel"><span class="err" id="e-cTel"></span></div>
+        <div class="f"><label for="cMail">Correo electrónico</label><input id="cMail" type="email" autocomplete="off" aria-describedby="e-cMail"><span class="err" id="e-cMail"></span></div>
+        <div class="f"><label for="cRoom">Tipo de habitación</label>
+          <select id="cRoom" aria-describedby="e-cRoom"><option value="portal">Habitación Portal (hasta 2)</option><option value="doble">Habitación Doble (hasta 4)</option><option value="suite">Suite del Patio (hasta 2)</option><option value="cabana">Cabaña del Bosque (hasta 5)</option></select><span class="err" id="e-cRoom"></span></div>
+        <div class="f"><label for="cGuests">Número de personas</label>
+          <select id="cGuests"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option></select></div>
+        <div class="f"><label for="cIn">Fecha de entrada</label><input id="cIn" type="date" aria-describedby="e-cIn"><span class="err" id="e-cIn"></span></div>
+        <div class="f"><label for="cOut">Fecha de salida</label><input id="cOut" type="date" aria-describedby="e-cOut"><span class="err" id="e-cOut"></span></div>
+        <div class="f full">
+          <span id="sigL" style="font-weight:600;font-size:15px">Firma del huésped</span>
+          <div class="sigwrap" id="sigWrap"><canvas id="sig" role="img" aria-labelledby="sigL" aria-describedby="sigHelp e-sig"></canvas><div class="sigline"></div></div>
+          <p class="note" id="sigHelp" style="margin:6px 0 0">Firma con el dedo, el lápiz o el mouse. Sin pantalla táctil, escribe el nombre como firma.</p>
+          <div class="sigtools">
+            <button type="button" class="btn ghost" id="sigClear">Borrar firma</button>
+            <label for="sigTyped" style="font-size:15px">Firma escrita</label>
+            <input id="sigTyped" style="flex:1 1 180px;min-height:44px;font:16px 'Source Sans 3',sans-serif;padding:8px 10px;border-radius:6px;border:1px solid var(--field);background:var(--bg);color:var(--ink)" autocomplete="off">
+          </div>
+          <span class="err" id="e-sig"></span>
+        </div>
+      </div>
+      <div class="acts">
+        <button class="btn" type="submit">Confirmar registro</button>
+        <button class="btn ghost" type="button" id="ciCancel">Cancelar</button>
+      </div>
+    </form>
+  </div>
+  <div id="pDone" hidden></div>
+
+  <div id="pPap" hidden>
+    <div class="ficha">
+      <h2>Ficha en papel</h2>
+      <p>Imprime la ficha en blanco, pide al huésped que la llene a mano y firme, y guárdala en el archivo de recepción. Si después quieres pasarla al sistema, usa Registro digital.</p>
+      <div class="acts"><button class="btn" type="button" id="printBlank">Imprimir ficha en blanco</button><button class="btn ghost" type="button" data-go="dig">Pasar una ficha al sistema</button></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.side h2{font-size:26px;margin-bottom:6px}
+.side .count{color:var(--soft);font-size:15px;margin-bottom:12px}
+.regs{list-style:none;margin:0;padding:0}
+.regs li{padding:14px 0;border-top:1px solid var(--line)}
+.regs li:last-child{border-bottom:1px solid var(--line)}
+.regs b{font-weight:600}.regs p{margin:2px 0;color:var(--soft);font-size:15px}
+.regs .acts{margin-top:8px}.regs .btn{min-height:44px;font-size:15px;padding:0 14px}
+</style>
+<aside class="side" aria-labelledby="t2">
+  <h2 id="t2">Huéspedes registrados</h2>
+  <p class="count" id="regCount"></p>
+  <div id="regs" aria-live="polite"></div>
+</aside>
+</div>
+</main>
+
+<style>
+#printArea{display:none}
+@media print{
+  body>*:not(#printArea){display:none!important}
+  #printArea{display:block;color:#000;font:12pt/1.4 "Source Sans 3",Arial,sans-serif}
+  @page{margin:16mm}
+  .pf h1{font:20pt Marcellus,Georgia,serif;margin:0 0 2mm}
+  .pf .meta{display:flex;justify-content:space-between;border-bottom:1px solid #000;padding-bottom:3mm;margin-bottom:6mm;font-size:10.5pt}
+  .pf table{width:100%;border-collapse:collapse}
+  .pf td{padding:3mm 0;vertical-align:bottom;border-bottom:1px solid #777}
+  .pf td:first-child{width:38%;font-weight:600;padding-right:4mm}
+  .pf .sign{margin-top:12mm;display:flex;gap:12mm;align-items:flex-end}
+  .pf .sign div{flex:1;text-align:center;font-size:10.5pt;min-height:30mm;display:flex;flex-direction:column;justify-content:flex-end}
+  .pf .sign span{display:block;border-top:1px solid #000;padding-top:2mm}
+  .pf .sign img{max-height:26mm;max-width:100%;object-fit:contain;margin:0 auto 1mm}
+  .pf .foot{margin-top:8mm;font-size:9.5pt;color:#333}
+}
+</style>
+<div id="printArea" aria-hidden="true"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const ROOMS={portal:{name:'Habitación Portal',cap:2},doble:{name:'Habitación Doble',cap:4},suite:{name:'Suite del Patio',cap:2},cabana:{name:'Cabaña del Bosque',cap:5}};
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const parse=s=>{if(!s)return null;const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const DAY=864e5,today=new Date();today.setHours(0,0,0,0);
+const fmtD=s=>{const d=parse(s);return d?d.toLocaleDateString('es-MX',{day:'numeric',month:'short',year:'numeric'}):''};
+const norm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+const mem={};
+const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?(k in mem?mem[k]:d):JSON.parse(v)}catch(e){return k in mem?mem[k]:d}},set(k,v){mem[k]=v;try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const arr=k=>{const a=store.get(k,[]);return Array.isArray(a)?a:[]};
+
+/* reservaciones del sitio: registro común + historiales de cuentas */
+function allRes(){
+  const map=new Map();
+  arr('lp-reservas').forEach(r=>r&&r.fol&&map.set(r.fol,r));
+  const users=store.get('lp-users',{})||{};
+  Object.values(users).forEach(u=>(u&&u.res||[]).forEach(r=>{if(r&&r.fol&&!map.has(r.fol))map.set(r.fol,r)}));
+  return [...map.values()];
+}
+const checkins=()=>arr('lp-checkins');
+const checkedFol=fol=>checkins().some(c=>c.fol===fol);
+
+/* métodos */
+let method='res',source=null;
+const panels={res:$('#pRes'),dig:$('#pForm'),pap:$('#pPap')};
+function setMethod(m,focus){
+  method=m;
+  document.querySelectorAll('.methods button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.m===m)));
+  $('#pDone').hidden=true;
+  panels.res.hidden=m!=='res';panels.pap.hidden=m!=='pap';
+  $('#pForm').hidden=m!=='dig';
+  if(m==='dig'){openForm(null);if(focus)$('#cName').focus()}
+  if(m==='res'){$('#pForm').hidden=true;source=null;if(focus)$('#q').focus()}
+}
+document.querySelector('.methods').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setMethod(b.dataset.m,true)});
+document.querySelector('[data-go=dig]').addEventListener('click',()=>setMethod('dig',true));
+
+/* búsqueda */
+const hits=$('#hits');
+function sample(){
+  const a=new Date(today),b=new Date(today.getTime()+2*DAY);
+  const r={fol:'LP-R00001',room:'doble',inD:iso(a),outD:iso(b),guests:3,name:'Laura Méndez (ejemplo)',mail:'laura.ejemplo@correo.com',tel:'797 000 0001',notes:'Reservación de ejemplo',created:Date.now(),status:'activa'};
+  const list=arr('lp-reservas').filter(x=>x.fol!==r.fol);list.unshift(r);store.set('lp-reservas',list);return r;
+}
+function search(q){
+  const all=allRes();
+  if(!all.length){hits.innerHTML='<div class="empty">Todavía no hay reservaciones guardadas en este navegador. Haz una en la <a href="index.html#reservar">página del hotel</a> o carga una de ejemplo para probar.<br><button type="button" class="btn ghost" id="loadSample">Cargar reservación de ejemplo</button></div>';return}
+  const n=norm(q).trim();
+  const list=all.filter(r=>!n||norm(r.fol).includes(n)||norm(r.name).includes(n)||norm(r.mail).includes(n))
+    .sort((x,y)=>Math.abs(parse(x.inD)-today)-Math.abs(parse(y.inD)-today));
+  if(!list.length){hits.innerHTML='<div class="empty">No encontramos una reservación con «'+esc(q)+'». Revisa el folio o registra al huésped con <button type="button" class="btn ghost" data-go2="dig">Registro digital</button></div>';return}
+  hits.innerHTML='<p class="note" style="margin:14px 0 0">'+list.length+(list.length===1?' reservación':' reservaciones')+(n?' encontradas':' guardadas, las más cercanas a hoy primero')+'</p><ul class="hits">'+list.map(r=>{
+    const done=checkedFol(r.fol),cancel=r.status==='cancelada',rm=ROOMS[r.room]||ROOMS.portal;
+    const st=cancel?'Cancelada':done?'Ya registrado':r.inD===iso(today)?'Llega hoy':'';
+    return '<li><div>'+(st?'<span class="state">'+st+'</span><br>':'')+'<b>'+esc(r.name)+'</b><p>'+esc(r.fol)+' · '+rm.name+' · '+r.guests+(r.guests==1?' persona':' personas')+'</p><p>'+fmtD(r.inD)+' a '+fmtD(r.outD)+'</p></div>'
+      +(cancel||done?'':'<button type="button" class="btn" data-fol="'+esc(r.fol)+'">Confirmar datos</button>')+'</li>';
+  }).join('')+'</ul>';
+}
+$('#searchForm').addEventListener('submit',e=>{e.preventDefault();search($('#q').value)});
+hits.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.id==='loadSample'){const r=sample();$('#q').value=r.fol;search(r.fol);hits.querySelector('[data-fol]')?.focus();return}
+  if(b.dataset.go2){setMethod('dig',true);return}
+  const r=allRes().find(x=>x.fol===b.dataset.fol);if(r)openForm(r);
+});
+
+/* ficha */
+const F={name:$('#cName'),idType:$('#cIdType'),idNum:$('#cIdNum'),tel:$('#cTel'),mail:$('#cMail'),room:$('#cRoom'),guests:$('#cGuests'),inD:$('#cIn'),outD:$('#cOut')};
+const setErr=(el,id,msg)=>{const e=document.getElementById('e-'+id);if(e)e.textContent=msg||'';el.setAttribute('aria-invalid',msg?'true':'false');return !msg};
+function openForm(r){
+  source=r;$('#ci').reset();document.querySelectorAll('#ci [aria-invalid]').forEach(el=>el.setAttribute('aria-invalid','false'));document.querySelectorAll('#ci .err').forEach(e=>e.textContent='');
+  clearSig();
+  if(r){F.name.value=r.name;F.tel.value=r.tel||'';F.mail.value=r.mail;F.room.value=r.room;F.guests.value=String(r.guests);F.inD.value=r.inD;F.outD.value=r.outD;
+    $('#ciSrc').textContent='Datos de la reservación '+r.fol+'. Confírmalos con el huésped, corrige lo que haga falta y pide su identificación y su firma.'}
+  else{F.inD.value=iso(today);F.outD.value=iso(new Date(today.getTime()+DAY));$('#ciSrc').textContent='Registro sin reservación previa (huésped que llega directo o ficha en papel que se pasa al sistema).'}
+  $('#pForm').hidden=false;$('#pDone').hidden=true;
+  requestAnimationFrame(sizeSig);
+  if(r){$('#pForm').scrollIntoView({block:'start'});(F.tel.value?F.idType:F.tel).focus({preventScroll:true})}
+}
+F.inD.addEventListener('change',()=>{const a=parse(F.inD.value);if(a&&(!F.outD.value||parse(F.outD.value)<=a))F.outD.value=iso(new Date(a.getTime()+DAY))});
+$('#ciCancel').addEventListener('click',()=>{if(method==='res'){$('#pForm').hidden=true;source=null;$('#q').focus()}else{openForm(null);F.name.focus()}});
+
+/* firma */
+const cv=$('#sig'),ctx=cv.getContext('2d');let ink=false,drawing=false,last=null,snap=null;
+function sizeSig(){const r=cv.getBoundingClientRect();if(!r.width)return;const dpr=window.devicePixelRatio||1;cv.width=Math.round(r.width*dpr);cv.height=Math.round(r.height*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);ctx.lineCap='round';ctx.lineJoin='round';ctx.lineWidth=2.4;ctx.strokeStyle=getComputedStyle(document.body).color;
+  if(snap){const img=new Image();img.onload=()=>ctx.drawImage(img,0,0,r.width,r.height);img.src=snap}}
+new ResizeObserver(()=>{if(ink)snap=cv.toDataURL();sizeSig()}).observe(cv);
+const pt=e=>{const r=cv.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}};
+cv.addEventListener('pointerdown',e=>{e.preventDefault();cv.setPointerCapture(e.pointerId);drawing=true;last=pt(e);ctx.beginPath();ctx.arc(last.x,last.y,1.1,0,7);ctx.fillStyle=ctx.strokeStyle;ctx.fill();markInk()});
+cv.addEventListener('pointermove',e=>{if(!drawing)return;const p=pt(e);ctx.beginPath();ctx.moveTo(last.x,last.y);ctx.lineTo(p.x,p.y);ctx.stroke();last=p});
+['pointerup','pointercancel','pointerleave'].forEach(t=>cv.addEventListener(t,()=>{drawing=false}));
+function markInk(){ink=true;$('#sigTyped').value='';setErr($('#sigWrap'),'sig','')}
+function clearSig(){const r=cv.getBoundingClientRect();ctx.clearRect(0,0,r.width||cv.width,r.height||cv.height);ink=false;snap=null}
+$('#sigClear').addEventListener('click',()=>{clearSig();$('#sigTyped').value='';cv.focus?.()});
+$('#sigTyped').addEventListener('input',e=>{const t=e.target.value.trim();const r=cv.getBoundingClientRect();ctx.clearRect(0,0,r.width,r.height);snap=null;ink=!!t;
+  if(t){ctx.save();ctx.fillStyle=ctx.strokeStyle;ctx.font='italic 34px Georgia,serif';ctx.textBaseline='alphabetic';ctx.fillText(t,20,r.height-46,r.width-40);ctx.restore();setErr($('#sigWrap'),'sig','')}});
+function sigImage(){const r=cv.getBoundingClientRect(),o=document.createElement('canvas');o.width=cv.width;o.height=cv.height;const c=o.getContext('2d');c.fillStyle='#fff';c.fillRect(0,0,o.width,o.height);
+  /* firma siempre en tinta oscura para el comprobante */
+  const tmp=document.createElement('canvas');tmp.width=cv.width;tmp.height=cv.height;const t=tmp.getContext('2d');t.drawImage(cv,0,0);t.globalCompositeOperation='source-in';t.fillStyle='#14213d';t.fillRect(0,0,tmp.width,tmp.height);c.drawImage(tmp,0,0);
+  return o.toDataURL('image/png')}
+
+/* guardar */
+$('#ci').addEventListener('submit',e=>{
+  e.preventDefault();
+  const a=parse(F.inD.value),b=parse(F.outD.value),rm=ROOMS[F.room.value],g=+F.guests.value,tel=F.tel.value.replace(/\D/g,'');
+  const ok=[
+    setErr(F.name,'cName',F.name.value.trim().length<3?'Escribe el nombre completo.':''),
+    setErr(F.idType,'cIdType',F.idType.value?'':'Elige el tipo de identificación.'),
+    setErr(F.idNum,'cIdNum',/^[A-Za-z0-9-]{5,20}$/.test(F.idNum.value.trim())?'':'Escribe el número o clave (5 a 20 letras o números).'),
+    setErr(F.tel,'cTel',tel.length===10||tel.length===12?'':'Escribe un teléfono de 10 dígitos.'),
+    setErr(F.mail,'cMail',/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(F.mail.value.trim())?'':'Escribe un correo válido.'),
+    setErr(F.room,'cRoom',g>rm.cap?rm.name+' es para máximo '+rm.cap+' personas.':''),
+    setErr(F.inD,'cIn',a?'':'Elige la fecha de entrada.'),
+    setErr(F.outD,'cOut',!b?'Elige la fecha de salida.':a&&b<=a?'La salida debe ser después de la entrada.':''),
+    setErr($('#sigWrap'),'sig',ink?'':'Falta la firma del huésped.')
+  ];
+  if(ok.includes(false)){const first=document.querySelector('#ci [aria-invalid=true]');(first.id==='sigWrap'?$('#sigTyped'):first).focus();return}
+  const rec={id:'CI-'+String(Math.floor(1000+Math.random()*9000)),method:source?'Con reservación':'Registro digital',fol:source?source.fol:null,
+    name:F.name.value.trim(),idType:F.idType.value,idNum:F.idNum.value.trim().toUpperCase(),tel:F.tel.value.trim(),mail:F.mail.value.trim(),
+    room:F.room.value,guests:g,inD:F.inD.value,outD:F.outD.value,sig:sigImage(),at:Date.now()};
+  const list=checkins();list.unshift(rec);store.set('lp-checkins',list);
+  if(source){const all=arr('lp-reservas');const i=all.findIndex(x=>x.fol===source.fol);const upd={...source,name:rec.name,tel:rec.tel,mail:rec.mail,room:rec.room,guests:rec.guests,inD:rec.inD,outD:rec.outD,checkin:rec.id};if(i>=0)all[i]=upd;else all.unshift(upd);store.set('lp-reservas',all)}
+  showDone(rec);drawRegs();
+});
+const mask=s=>s.length>4?'•••• '+s.slice(-4):s;
+function showDone(r){
+  const d=$('#pDone');$('#pForm').hidden=true;panels.res.hidden=true;
+  d.innerHTML='<div class="done"><h2 tabindex="-1" id="doneT">Huésped registrado</h2><p>'+esc(r.name)+' quedó registrado con el folio de registro <b>'+r.id+'</b>.</p>'
+    +'<dl><dt>Método</dt><dd>'+r.method+(r.fol?' ('+esc(r.fol)+')':'')+'</dd><dt>Habitación</dt><dd>'+ROOMS[r.room].name+' · '+r.guests+(r.guests==1?' persona':' personas')+'</dd><dt>Estancia</dt><dd>'+fmtD(r.inD)+' a '+fmtD(r.outD)+'</dd><dt>Identificación</dt><dd>'+esc(r.idType)+' '+esc(mask(r.idNum))+'</dd><dt>Firma</dt><dd><img src="'+r.sig+'" alt="Firma de '+esc(r.name)+'" width="260" height="85"></dd></dl>'
+    +'<div class="acts"><button class="btn" type="button" data-print="'+r.id+'">Imprimir comprobante</button><button class="btn ghost" type="button" id="nextG">Registrar otro huésped</button></div></div>';
+  d.hidden=false;$('#doneT').focus();
+  $('#nextG').addEventListener('click',()=>{d.hidden=true;setMethod(method==='dig'?'dig':'res',true);if(method==='res'){$('#q').value='';hits.innerHTML=''}});
+}
+
+/* lista de registrados */
+let confirmDel=null;
+function drawRegs(){
+  const list=checkins(),box=$('#regs');
+  const todayN=list.filter(c=>new Date(c.at).toDateString()===new Date().toDateString()).length;
+  $('#regCount').textContent=list.length?(todayN+' hoy · '+list.length+' en total'):'';
+  if(!list.length){box.innerHTML='<div class="empty">Aún no hay huéspedes registrados. Al confirmar una ficha aparecerá aquí, con su comprobante para imprimir.</div>';return}
+  box.innerHTML='<ul class="regs">'+list.map(c=>{
+    const t=new Date(c.at).toLocaleString('es-MX',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+    const acts=confirmDel===c.id?'<span>¿Borrar este registro?</span> <button class="btn" type="button" data-delyes="'+c.id+'">Sí, borrar</button><button class="btn ghost" type="button" data-delno="1">No</button>'
+      :'<button class="btn ghost" type="button" data-print="'+c.id+'">Imprimir</button><button class="btn ghost" type="button" data-del="'+c.id+'">Borrar</button>';
+    return '<li><b>'+esc(c.name)+'</b><p>'+ROOMS[c.room].name+' · '+c.guests+(c.guests==1?' persona':' personas')+' · '+fmtD(c.inD)+' a '+fmtD(c.outD)+'</p><p>'+c.id+' · '+c.method+' · '+esc(c.idType)+' '+esc(mask(c.idNum))+' · '+t+'</p><div class="acts">'+acts+'</div></li>';
+  }).join('')+'</ul>';
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.print){const r=checkins().find(c=>c.id===b.dataset.print);if(r)printFicha(r)}
+  if(b.dataset.del){confirmDel=b.dataset.del;drawRegs();document.querySelector('[data-delyes]')?.focus()}
+  if(b.dataset.delno){confirmDel=null;drawRegs()}
+  if(b.dataset.delyes){store.set('lp-checkins',checkins().filter(c=>c.id!==b.dataset.delyes));
+    const all=arr('lp-reservas');all.forEach(x=>{if(x.checkin===b.dataset.delyes)delete x.checkin});store.set('lp-reservas',all);confirmDel=null;drawRegs()}
+});
+
+/* impresión: ficha en blanco o comprobante lleno */
+function printFicha(r){
+  const v=x=>r?esc(x):'';
+  const rows=[['Nombre completo',v(r&&r.name)],['Identificación oficial (tipo)',v(r&&r.idType)],['Número o clave de identificación',v(r&&r.idNum)],['Número de teléfono',v(r&&r.tel)],['Correo electrónico',v(r&&r.mail)],
+    ['Número de personas',r?r.guests:''],['Tipo de habitación',r?ROOMS[r.room].name:'Portal ☐  Doble ☐  Suite ☐  Cabaña ☐'],['Fecha de entrada',r?fmtD(r.inD):''],['Fecha de salida',r?fmtD(r.outD):''],['Folio de reservación',r?esc(r.fol||'Sin reservación'):'']];
+  $('#printArea').innerHTML='<div class="pf"><h1>Hotel Los Portales</h1><div class="meta"><span>Ficha de registro de huésped</span><span>'+(r?'Registro '+r.id+' · '+new Date(r.at).toLocaleString('es-MX'):'Fecha: ____ / ____ / ________')+'</span></div>'
+    +'<table>'+rows.map(x=>'<tr><td>'+x[0]+'</td><td>'+x[1]+'</td></tr>').join('')+'</table>'
+    +'<div class="sign"><div>'+(r?'<img src="'+r.sig+'" alt="">':'')+'<span>Firma del huésped</span></div><div><span>Nombre y firma del recepcionista</span></div></div>'
+    +'<p class="foot">Declaro que los datos son correctos. Entrada a partir de las 15:00, salida a las 12:00. Documento de demostración para un trabajo escolar; hotel ficticio.</p></div>';
+  try{window.print()}catch(err){}
+}
+$('#printBlank').addEventListener('click',()=>printFicha(null));
+
+/* inicio: abre con ?folio=LP-R... si viene del sitio */
+const qf=new URLSearchParams(location.search).get('folio');
+setMethod('res',false);drawRegs();
+if(qf){$('#q').value=qf;search(qf)}
+}
+</script>
+</body>
+</html>

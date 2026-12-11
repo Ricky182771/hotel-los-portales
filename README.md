@@ -12,8 +12,9 @@ Es un sitio estático (HTML, CSS y JavaScript en `index.html`, fotos en `img/`),
 - Formulario de reserva con validación y cálculo de noches (demostración: no envía datos)
 - Mi cuenta: registro e inicio de sesión con usuario y contraseña, historial de reservaciones, reservar de nuevo con las mismas opciones, modificar y cancelar
 - Preguntas frecuentes
+- **Recepción** (`recepcion.html`): registro del huésped al llegar, con nombre, identificación oficial, teléfono, correo, número de personas, tipo de habitación, fechas y firma. Tres formas: con reservación (buscar por folio, nombre o correo y confirmar datos), registro digital y ficha en papel imprimible. Lista de huéspedes registrados con comprobante para imprimir.
 
-Las cuentas son una demostración: se guardan en el navegador de cada visitante (localStorage), con la contraseña derivada con PBKDF2-SHA-256 y sal aleatoria. No hay servidor, así que no sirven como cuentas reales ni se comparten entre dispositivos.
+Las cuentas, reservaciones y registros son una demostración: se guardan en el navegador de cada visitante (localStorage), con la contraseña derivada con PBKDF2-SHA-256 y sal aleatoria. No hay servidor, así que no sirven como cuentas reales ni se comparten entre dispositivos.
 
 ## Fotografías
 
