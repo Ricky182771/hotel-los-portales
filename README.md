@@ -10,7 +10,10 @@ Es un sitio estático (HTML, CSS y JavaScript en `index.html`, fotos en `img/`),
 - Galería con carrusel
 - Tienda de souvenirs con bolsa y total
 - Formulario de reserva con validación y cálculo de noches (demostración: no envía datos)
+- Mi cuenta: registro e inicio de sesión con usuario y contraseña, historial de reservaciones, reservar de nuevo con las mismas opciones, modificar y cancelar
 - Preguntas frecuentes
+
+Las cuentas son una demostración: se guardan en el navegador de cada visitante (localStorage), con la contraseña derivada con PBKDF2-SHA-256 y sal aleatoria. No hay servidor, así que no sirven como cuentas reales ni se comparten entre dispositivos.
 
 ## Fotografías
 
